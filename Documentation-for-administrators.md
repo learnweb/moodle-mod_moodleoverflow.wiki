@@ -70,6 +70,33 @@ saved. Settings the site does not allow (for example anonymity without _Allow an
 offered as long as the forum has no discussion, so a teacher can switch to another typical use until the forum is in
 use.
 
+### Single discussion
+
+- **Activity setting** _Single discussion_, default off: the forum has only one discussion. A teacher who can manage
+  the activity (an editing teacher by default) asks the question, and everybody answers, comments and votes on it as in
+  every Moodleoverflow. Opening the forum leads directly to this discussion; above it are the description, the rules
+  (the note _Single discussion_ tells the participants) and buttons for the review (for reviewers), the subscription,
+  read tracking and user statistics instead of the menu _Forum actions_. Until the question is asked, the forum shows an
+  empty page with _Add a new discussion topic_ for teachers.
+
+Students cannot start a discussion in such a forum. Once the discussion exists, nobody can start another one, not even
+a teacher. The question can be edited and deleted like every question; after it is deleted, the forum is empty and a
+teacher can ask a new one. The setting can be switched on as long as the forum has at most one discussion; switched off,
+the forum becomes a normal one that keeps its discussion.
+
+A single discussion forum can replace a page that students should comment on, or be one step of a series of
+discussions.
+
+### Activity completion
+
+- **Activity setting** _Write posts (questions, answers or comments)_ in _Completion conditions_, with automatic
+  completion: a participant completes the forum after writing at least this many posts. Questions, answers and comments
+  count alike. A post that waits for its review counts once it is approved; a deleted post no longer counts. When a
+  discussion is moved, the completion of its authors is updated in both forums.
+
+With Moodle's access restrictions (_Activity completion_ of the previous forum), a series of single discussion forums
+opens one step after the other.
+
 ### Who can do what
 
 What a user may do depends on their role in the course. The default roles work like this:
@@ -86,8 +113,10 @@ The details are in [section 16](#16-roles-and-capabilities).
 The page of a forum shows the description of the activity in a frame and below it a short note on the rules of the
 forum, as far as they apply: _Anonymous questions_ or _Anonymous forum_ (users who always post with their name read "You post with your name
 here."; see [section 7](#7-anonymous-mode)),
-_Moderated questions_ or _Moderated forum_ (see [section 8](#8-review-moderated-forums)) and _Limited answers_ with the
-dates of the answer window (see [section 9](#9-limited-answer-mode)).
+_Moderated questions_ or _Moderated forum_ (see [section 8](#8-review-moderated-forums)), _Limited posts_ with the
+number of questions and answers per participant (see [section 2](#number-of-posts)) and _Limited answers_ with the
+dates of the answer window (see [section 9](#9-limited-answer-mode)). Below the note, a participant who has reached a
+post limit sees a warning until when (see [section 2](#number-of-posts)).
 
 Below follows a box with the actions, and below it the list of discussions, newest first (the number per
 page is set in [section 2](#discussions-per-page)). The box contains:
@@ -178,6 +207,24 @@ words while typing. HTML formatting does not count, paragraphs and line breaks s
 
 A teacher who edits someone else's post is not limited, so a correction never fails because of the length. Posts that
 were written before the limits were set stay as they are, but their authors can only save an edit within the limits.
+
+### Number of posts
+
+Teachers can limit how many posts each participant writes, for example to keep a large course manageable or to make
+students think before they post.
+
+- **Activity setting** _Posts per participant_: a number of questions and a number of answers and comments, each
+  default `0` (no limit), _per day_ (default), _per week_ or _in total_.
+
+The period is rolling: _per day_ means within the last 24 hours, not since midnight. Answers and comments count
+together. Posts that wait for their review count, deleted and rejected posts do not; editing a post never counts.
+Teachers are not limited (capability _Write posts beyond the post limits_, see [section 16](#16-roles-and-capabilities)).
+
+The rules note of the forum tells everybody the limits, e.g. _each participant can write 1 question and 3 answers or
+comments per day_. A participant who has reached a limit sees _Add a new discussion topic_ greyed out or no longer
+sees _Reply_, and a warning above the discussions says when the next question or answer is possible, or that none is possible any more
+when the limit counts in total. If a teacher lowers a limit, posts already written stay; the participant can post again
+once fewer posts than the new limit are within the period.
 
 ### Attachments
 
@@ -655,6 +702,8 @@ the wrong forum. _Move discussion_ is in the menu (_More_, three dots) of the di
 - The target forum must be **at least as anonymous** as the current one, so that no hidden name is revealed by the
   move.
 - Everything moves with the discussion: answers, comments, files and votes.
+- A single discussion forum (see [section 1](#single-discussion)) takes a discussion only while it has none.
+- The activity completion of the authors is updated in both forums (see [section 1](#activity-completion)).
 
 By default, non-editing teachers, editing teachers and managers can move discussions.
 
@@ -747,6 +796,7 @@ administrators, not by editing teachers.
 | _Move topic_ | move discussions to another forum | teacher, editing teacher, manager |
 | _Export the posts of a moodleoverflow_ | download the posts they can see as a file (see [section 13](#13-exporting-posts)) | teacher, editing teacher, manager |
 | _Answer while the limited answer mode does not allow answers_ | answer and comment while the limited answer mode is closed | teacher, editing teacher, manager |
+| _Write posts beyond the post limits_ | ask and answer without the limits of _Posts per participant_ (see [section 2](#number-of-posts)) | teacher, editing teacher, manager |
 | _View total ratings_ | see the user statistics (if enabled on the site) | teacher, editing teacher, manager |
 | _Always post with visible name, even in anonymous moodleoverflows_ | be shown with their name in anonymous forums, also on older posts (see [section 7](#posting-with-name-in-anonymous-forums)) | none |
 | _Allow forced subscription_ | be subscribed by the subscription mode | student, teacher, editing teacher, authenticated user on the front page |
@@ -790,9 +840,11 @@ Besides the standard settings of every activity (name, description, availability
 | Section | Setting | Default | More |
 |---|---|---|---|
 | General | Typical use | none (only while the forum has no discussion) | [1](#typical-uses-presets) |
+| Posting and moderation | Single discussion | off | [1](#single-discussion) |
 | Posting and moderation | Anonymous | No | [7](#7-anonymous-mode) |
 | Posting and moderation | Review | Nothing | [8](#8-review-moderated-forums) |
 | Posting and moderation | Words per post (minimum, maximum) | 0 (no limit) | [2](#length-of-posts) |
+| Posting and moderation | Posts per participant (questions, answers and comments, period) | 0 (no limit), per day | [2](#number-of-posts) |
 | Posting and moderation | Time at which students can start to answer | not set | [9](#9-limited-answer-mode) |
 | Posting and moderation | Time at which students can no longer answer | not set | [9](#9-limited-answer-mode) |
 | Rating and reputation | Allow post ratings? | Yes | [3](#switching-ratings-off) |
@@ -806,6 +858,7 @@ Besides the standard settings of every activity (name, description, availability
 | Grade | Maximum grade, Scale factor, Grade to pass, Grade category | not graded | [5](#5-grading) |
 | Attachments | Maximum number of attachments | site default | [2](#attachments) |
 | Attachments | Maximum attachment size | site default | [2](#attachments) |
+| Completion conditions | Write posts (questions, answers or comments) | off | [1](#activity-completion) |
 
 Some settings only appear if the site allows them: _Anonymous_ (site setting _Allow anonymous_), _Review_ (_Allow
 moderated forums_), _Allow post ratings?_ and _Allow user reputation?_ (_Allow teachers to disable rating and
